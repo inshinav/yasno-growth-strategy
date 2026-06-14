@@ -24,7 +24,7 @@ export default function Diagnosis() {
           return (
             <StaggerItem key={d.title} className="h-full">
               <div className="card h-full p-6" style={{ borderLeft: `3px solid ${t.border}` }}>
-                <p className={`eyebrow !text-[0.6rem] mb-3 ${t.cls}`}>{t.label}</p>
+                <p className={`eyebrow-sm mb-3 ${t.cls}`}>{t.label}</p>
                 <h3 className="text-lg font-semibold text-ink">{d.title}</h3>
                 <p className="mt-2 text-[0.96rem] leading-relaxed text-ink-soft">{d.body}</p>
               </div>

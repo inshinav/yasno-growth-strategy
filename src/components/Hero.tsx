@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
+import { ArrowDown } from 'lucide-react'
 import Flywheel from './Flywheel'
 import { hero } from '../data/meta'
 import { loops, type LoopKey } from '../data/loops'
@@ -24,7 +25,7 @@ export default function Hero() {
         className="pointer-events-none absolute right-[-8%] top-[6%] h-[520px] w-[520px] rounded-full opacity-60 blur-3xl"
         style={{
           background:
-            'radial-gradient(closest-side, rgba(47,107,255,0.14), rgba(107,169,140,0.08), transparent)',
+            'radial-gradient(closest-side, var(--glow-trust), var(--glow-outcome), transparent)',
         }}
       />
 
@@ -51,10 +52,13 @@ export default function Hero() {
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
                 href="#loops"
-                className="group inline-flex items-center gap-2 rounded-full bg-blue-deep px-5 py-3 text-sm font-medium text-white shadow-[0_10px_28px_-10px_rgba(47,107,255,0.6)] transition-transform duration-300 ease-soft hover:-translate-y-0.5"
+                className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-blue-deep px-5 py-3 text-sm font-medium text-white shadow-btn transition-transform duration-300 ease-soft hover:-translate-y-0.5"
               >
                 {hero.scrollHint}
-                <span className="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
+                <ArrowDown
+                  aria-hidden
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
+                />
               </a>
               <span className="data-mono text-xs text-ink-soft">5 петель · 1 ядро · Доверие × Исход</span>
             </div>

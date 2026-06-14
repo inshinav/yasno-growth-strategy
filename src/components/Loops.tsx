@@ -37,21 +37,20 @@ export default function Loops() {
         {/* Селектор + карточка активной петли */}
         <div>
           {/* Чипы-селектор — дублируют узлы для мобайла и клавиатуры */}
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Петли роста">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Выбор петли роста">
             {loops.map((l) => {
               const isOn = l.key === selected
               return (
                 <button
                   key={l.key}
                   type="button"
-                  role="tab"
-                  aria-selected={isOn}
+                  aria-pressed={isOn}
                   onMouseEnter={() => setHovered(l.key)}
                   onMouseLeave={() => setHovered(null)}
                   onFocus={() => setHovered(l.key)}
                   onBlur={() => setHovered(null)}
                   onClick={() => setSelected(l.key)}
-                  className={`chip transition-all duration-200 ${
+                  className={`chip min-h-[44px] transition-all duration-200 ${
                     isOn ? 'border-transparent text-ink' : 'hover:border-ink-soft/40'
                   }`}
                   style={isOn ? { background: 'var(--surface)', boxShadow: `inset 0 0 0 1.5px ${loopTints[l.tint]}` } : undefined}
@@ -86,7 +85,7 @@ export default function Loops() {
 
             {/* Звенья цикла — замкнутая цепочка */}
             <div className="mt-5">
-              <p className="eyebrow !text-[0.6rem] mb-2">цикл</p>
+              <p className="eyebrow-sm mb-2">цикл</p>
               <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1.5">
                 {loop.chain.map((step, i) => (
                   <span key={i} className="inline-flex items-center gap-1.5">
@@ -112,7 +111,7 @@ export default function Loops() {
             {/* Что крутит сейчас + что ускорит */}
             <dl className="mt-6 grid gap-5 sm:grid-cols-2">
               <div>
-                <dt className="eyebrow !text-[0.6rem] mb-2">крутит сейчас</dt>
+                <dt className="eyebrow-sm mb-2">крутит сейчас</dt>
                 <dd>
                   <ul className="space-y-1.5">
                     {loop.drives.length > 0 ? (
@@ -129,7 +128,7 @@ export default function Loops() {
                 </dd>
               </div>
               <div>
-                <dt className="eyebrow !text-[0.6rem] mb-2">ускорят</dt>
+                <dt className="eyebrow-sm mb-2">ускорят</dt>
                 <dd>
                   <ul className="space-y-1.5">
                     {loop.accelerators.map((a) => (

@@ -7,7 +7,12 @@ import { loopTints } from '../data/loops'
 export default function Bets() {
   return (
     <Section id="bets">
-      <SectionHeader index="04" kicker="три ставки" title="Три ставки роста" />
+      <SectionHeader
+        index="04"
+        kicker="три ставки"
+        title="Три ставки роста"
+        intro="Три направления, на которых мы делаем ставку. Первые две питают петли маховика, третья расширяет саму категорию."
+      />
       <Stagger className="mt-10 grid gap-4 lg:mt-14 lg:grid-cols-3">
         {bets.map((b) => (
           <StaggerItem key={b.index} className="h-full">

@@ -54,7 +54,7 @@ export default function Metrics() {
       {/* Anti-metrics */}
       <Reveal className="mt-6">
         <aside className="card p-5" style={{ borderLeft: '3px solid var(--clay)' }}>
-          <p className="eyebrow !text-[0.6rem] mb-3 text-clay-deep">не оптимизируем</p>
+          <p className="eyebrow-sm mb-3 text-clay-deep">не оптимизируем</p>
           <div className="flex flex-wrap gap-2">
             {antiMetrics.map((a) => (
               <span key={a} className="chip text-ink-soft line-through">

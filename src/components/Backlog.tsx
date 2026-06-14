@@ -44,10 +44,10 @@ export default function Backlog() {
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="bg-surface">
-                <th className="eyebrow !text-[0.58rem] px-4 py-3">id</th>
-                <th className="eyebrow !text-[0.58rem] px-4 py-3">гипотеза</th>
-                <th className="eyebrow !text-[0.58rem] px-4 py-3">ICE</th>
-                <th className="eyebrow !text-[0.58rem] px-4 py-3">петля / ставка</th>
+                <th className="eyebrow-xs px-4 py-3">id</th>
+                <th className="eyebrow-xs px-4 py-3">гипотеза</th>
+                <th className="eyebrow-xs px-4 py-3">ICE</th>
+                <th className="eyebrow-xs px-4 py-3">петля / ставка</th>
               </tr>
             </thead>
             <tbody>

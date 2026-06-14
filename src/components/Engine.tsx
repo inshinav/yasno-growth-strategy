@@ -27,7 +27,7 @@ export default function Engine() {
               <p className="mt-1.5 text-[0.88rem] leading-relaxed text-ink-soft">{step.body}</p>
               {step.example && (
                 <div className="mt-3 rounded-[12px] bg-surface-2 p-3">
-                  <p className="eyebrow !text-[0.54rem] mb-1">пример</p>
+                  <p className="eyebrow-xs mb-1">пример</p>
                   <p className="text-[0.82rem] leading-snug text-ink-soft">{step.example}</p>
                 </div>
               )}
@@ -39,7 +39,7 @@ export default function Engine() {
       {/* Честная механика «пачками» */}
       <Reveal className="mt-6">
         <div className="card p-5 sm:p-6" style={{ borderLeft: '3px solid var(--blue)' }}>
-          <p className="eyebrow !text-[0.6rem] mb-2 text-blue-deep">{engineHonest.title}</p>
+          <p className="eyebrow-sm mb-2 text-blue-deep">{engineHonest.title}</p>
           <p className="text-[0.96rem] leading-relaxed text-ink-soft">{engineHonest.body}</p>
         </div>
       </Reveal>

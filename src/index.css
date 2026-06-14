@@ -27,6 +27,10 @@
   --loop-supply: #5fa7a0; /* ③ SUPPLY — бирюза, двусторонняя петля */
   --loop-outcome: #6ba98c; /* ④ ИСХОД — care, продуктовый двигатель */
   --loop-referral: #c69a86; /* ⑤ REFERRAL — тёплый, «подари сессию» */
+
+  /* Свечения-токены героя — альфа бренд-цветов, не inline-литералы */
+  --glow-trust: rgba(47, 107, 255, 0.14); /* --blue @ 14% */
+  --glow-outcome: rgba(107, 169, 140, 0.08); /* --care @ 8% */
 }
 
 @layer base {
@@ -83,14 +87,24 @@
 }
 
 @layer components {
-  /* Mono eyebrow-лейбл: 05 · ПЕТЛИ РОСТА */
-  .eyebrow {
+  /* Mono eyebrow-лейбл: 05 · ПЕТЛИ РОСТА. Единая шкала: base / sm / xs. */
+  .eyebrow,
+  .eyebrow-sm,
+  .eyebrow-xs {
     font-family: theme('fontFamily.mono');
-    font-size: 0.72rem;
     line-height: 1;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--ink-soft);
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+  }
+  .eyebrow-sm {
+    font-size: 0.6rem;
+  }
+  .eyebrow-xs {
+    font-size: 0.56rem;
   }
 
   /* Моноширинные данные: метрики, ICE, теги, формула гипотезы */

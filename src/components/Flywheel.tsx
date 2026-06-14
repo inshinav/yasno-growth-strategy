@@ -217,7 +217,7 @@ export default function Flywheel({
           className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center"
           style={{ width: `${(HUB_R * 2 * 0.92) / VIEW.w * 100}%` }}
         >
-          <p className="eyebrow justify-center !text-[0.58rem] text-ink-soft/70">ядро</p>
+          <p className="eyebrow-xs text-ink-soft/70">ядро</p>
           <p
             className={`mt-1 font-display font-semibold leading-tight tracking-tight ${
               compact ? 'text-[0.95rem]' : 'text-[1.05rem] sm:text-lg'
@@ -234,7 +234,8 @@ export default function Flywheel({
           const np = nodePercents[i]
           const la = labelAnchors[i]
           const isActive = active === loop.key
-          const hit = compact ? 32 : 38
+          // Невидимая зона нажатия ≥44px (тап-таргет), визуальный узел остаётся мелким.
+          const hit = 44
           return (
             <div key={`o-${loop.key}`}>
               <button

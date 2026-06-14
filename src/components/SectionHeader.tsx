@@ -21,7 +21,7 @@ export function SectionHeader({ index, kicker, title, intro, className }: Props)
         {title}
       </h2>
       {intro && (
-        <p className="mt-4 max-w-2xl text-[1.02rem] leading-relaxed text-ink-soft">{intro}</p>
+        <p className="mt-5 max-w-2xl text-[1.02rem] leading-relaxed text-ink-soft">{intro}</p>
       )}
     </Reveal>
   )

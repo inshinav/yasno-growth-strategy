@@ -32,6 +32,7 @@ export default function NorthStar() {
         index="03"
         kicker="north star + уравнение"
         title="Северная звезда — активные клиенты в терапии"
+        intro="Мы измеряем прогресс активной терапией — это исход, а не прокси вроде регистраций. И раскладываем рост в уравнение, где доверие открывает воронку, а исход её множит."
       />
 
       <Reveal className="mt-10 lg:mt-14">
@@ -75,7 +76,7 @@ export default function NorthStar() {
                   className="card flex-1 basis-[8.5rem] p-4"
                   style={{ borderTop: `3px solid ${m.border}` }}
                 >
-                  <p className={`eyebrow !text-[0.56rem] mb-1.5 ${m.tagCls}`}>{m.tag}</p>
+                  <p className={`eyebrow-xs mb-1.5 ${m.tagCls}`}>{m.tag}</p>
                   <p className="font-display text-base font-semibold text-ink">{it.label}</p>
                   <p className="mt-1 text-[0.84rem] leading-snug text-ink-soft">{it.note}</p>
                 </div>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ChevronDown } from 'lucide-react'
+import { Check, ChevronDown } from 'lucide-react'
 import Section from './Section'
 import { SectionHeader } from './SectionHeader'
 import { Reveal } from './Reveal'
@@ -12,7 +12,7 @@ function StepExtras({ step }: { step: MethodStep }) {
     <>
       {step.sources && (
         <div className="mt-4">
-          <p className="eyebrow !text-[0.6rem] mb-2">источники</p>
+          <p className="eyebrow-sm mb-2">источники</p>
           <ul className="space-y-1 text-[0.92rem] text-ink-soft">
             {step.sources.map((s) => (
               <li key={s} className="flex gap-2">
@@ -26,7 +26,7 @@ function StepExtras({ step }: { step: MethodStep }) {
 
       {step.template && (
         <div className="mt-4 rounded-[14px] bg-surface-2 p-4">
-          <p className="eyebrow !text-[0.6rem] mb-2">шаблон гипотезы</p>
+          <p className="eyebrow-sm mb-2">шаблон гипотезы</p>
           <p className="data-mono text-[0.84rem] leading-relaxed text-ink">{step.template}</p>
           {step.tags && (
             <div className="mt-3 flex flex-wrap gap-1.5">
@@ -42,7 +42,7 @@ function StepExtras({ step }: { step: MethodStep }) {
 
       {step.backlog && (
         <div className="mt-4">
-          <p className="eyebrow !text-[0.6rem] mb-2">бэклог · ICE 1–10</p>
+          <p className="eyebrow-sm mb-2">бэклог · ICE 1–10</p>
           <ul className="space-y-1.5">
             {step.backlog.map((b) => (
               <li
@@ -71,13 +71,15 @@ function StepExtras({ step }: { step: MethodStep }) {
 
       {step.guardrails && (
         <div className="mt-3">
-          <p className="eyebrow !text-[0.6rem] mb-2 text-care-deep">гард-рейлы</p>
+          <p className="eyebrow-sm mb-2 text-care-deep">гард-рейлы</p>
           <ul className="space-y-1 text-[0.9rem] text-ink-soft">
             {step.guardrails.map((g) => (
               <li key={g} className="flex gap-2">
-                <span style={{ color: 'var(--care)' }} aria-hidden>
-                  ✓
-                </span>
+                <Check
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                  style={{ color: 'var(--care)' }}
+                  aria-hidden
+                />
                 {g}
               </li>
             ))}
@@ -118,7 +120,7 @@ export default function Method() {
                 <div className="flex items-start gap-4">
                   <span className="data-mono text-xl font-semibold text-blue-deep">{`0${step.n}`}</span>
                   <div className="min-w-0 flex-1">
-                    <p className="eyebrow !text-[0.62rem]">{step.kicker}</p>
+                    <p className="eyebrow-sm">{step.kicker}</p>
                     <h3 className="mt-1 text-lg font-semibold text-ink sm:text-xl">{step.title}</h3>
                     <p className="mt-2 text-[0.97rem] leading-relaxed text-ink-soft">{step.body}</p>
 
@@ -130,7 +132,7 @@ export default function Method() {
                       onClick={() => toggle(step.n)}
                       aria-expanded={isOpen}
                       aria-controls={`method-ex-${step.n}`}
-                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-care-deep"
+                      className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-care-deep"
                     >
                       пример Ясно
                       <ChevronDown
@@ -155,7 +157,7 @@ export default function Method() {
                             className="mt-2 rounded-[14px] bg-paper/60 p-4"
                             style={{ borderLeft: '3px solid var(--care)' }}
                           >
-                            <p className="eyebrow !text-[0.58rem] mb-1.5 text-care-deep">пример ясно</p>
+                            <p className="eyebrow-xs mb-1.5 text-care-deep">иллюстративный пример</p>
                             <p className="text-[0.94rem] leading-relaxed text-ink">{step.example}</p>
                           </div>
                         </motion.div>
