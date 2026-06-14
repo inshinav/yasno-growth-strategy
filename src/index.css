@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Бренд-токены Ясно (Growth-стратегия) ─────────────────────────────
+   Одна семья с хабом Growth OS и CRM-стратегией: тёплая бумага + синий-герой
+   + clay скупо + care (зелёный исхода). Своя сигнатура — геометрия (круговой
+   маховик), а НЕ новая палитра. НЕ дефолтный кремовый-serif AI-look.        */
+:root {
+  --paper: #f5f0e8; /* тёплый off-white фон */
+  --surface: #ece4d6; /* тёплая карточка/секция */
+  --surface-2: #e4daccf2; /* вложенная поверхность / hover */
+  --ink: #15161a; /* основной текст */
+  --ink-soft: #4a4a52; /* вторичный текст */
+  --blue: #2f6bff; /* ГЕРОЙ-акцент — Доверие, гейт воронки */
+  --blue-deep: #1e3fa8; /* синий для текста на светлом — контраст AA */
+  --clay: #c9745a; /* тёплый второстепенный акцент / трение, СКУПО */
+  --clay-deep: #9e4a32; /* clay для текста на светлом — контраст AA */
+  --care: #6ba98c; /* «заботливый» зелёный — Исход, главный множитель, СКУПО */
+  --care-deep: #2f6e52; /* care для текста на светлом — контраст AA */
+  --line: rgba(21, 22, 26, 0.1); /* хайрлайн-разделители */
+
+  /* Тинты 5 петель маховика — тональная семья с CRM-палитрой, не кричащие.
+     Доверие гейтит (синий), Исход множит (care). Остальные — тёплая дуга.   */
+  --loop-trust: #2f6bff; /* ① ДОВЕРИЕ — герой/гейт */
+  --loop-ugc: #cf9b5a; /* ② UGC / опыт — янтарь, голос */
+  --loop-supply: #5fa7a0; /* ③ SUPPLY — бирюза, двусторонняя петля */
+  --loop-outcome: #6ba98c; /* ④ ИСХОД — care, продуктовый двигатель */
+  --loop-referral: #c69a86; /* ⑤ REFERRAL — тёплый, «подари сессию» */
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: theme('fontFamily.sans');
+    font-feature-settings: 'cv01', 'cv03', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: rgba(47, 107, 255, 0.18);
+    color: var(--ink);
+  }
+
+  /* Видимый keyboard-focus на всём интерактивном */
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: theme('fontFamily.display');
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Mono eyebrow-лейбл: 05 · ПЕТЛИ РОСТА */
+  .eyebrow {
+    font-family: theme('fontFamily.mono');
+    font-size: 0.72rem;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* Моноширинные данные: метрики, ICE, теги, формула гипотезы */
+  .data-mono {
+    font-family: theme('fontFamily.mono');
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+
+  .shell {
+    width: 100%;
+    max-width: theme('maxWidth.shell');
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 56px);
+  }
+
+  .hairline {
+    height: 1px;
+    width: 100%;
+    background: var(--line);
+  }
+
+  /* Базовая карточка-поверхность */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: theme('borderRadius.card');
+    box-shadow: theme('boxShadow.card');
+  }
+
+  /* Mono-чип для лейблов / тегов / триггеров */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-family: theme('fontFamily.mono');
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.34em 0.66em;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+  }
+}
+
+/* Тонкая бумажная зернистость фона — характер, не декор. Очень скупо. */
+.paper-grain {
+  background-image: radial-gradient(rgba(21, 22, 26, 0.022) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
