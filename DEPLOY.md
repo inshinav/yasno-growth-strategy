@@ -1,9 +1,12 @@
 # Деплой — inshinlab.com/yasno-growth-strategy/
 
 Статический Vite-сайт в подпапке VPS (как `yasno` и `Yasno-growth-bot`).
-Сервер: VPS inshinlab.com, nginx, `root /var/www/html`, конфиг
-`/etc/nginx/sites-available/inshinlab.com`. Серверные команды запускает владелец
-(Claude Code не ходит по SSH на прод); агент готовит команды и проверяет curl-ом.
+Сервер: VPS inshinlab.com (apex-лендинг уже живёт в `/var/www/html`), nginx,
+`root /var/www/html`, конфиг `/etc/nginx/sites-available/inshinlab.com`. SSH —
+`root@inshinlab.com`, пароль. Серверные команды запускает владелец (Claude Code
+не ходит по SSH и не трогает креды); агент готовит команды и проверяет curl-ом.
+Подпапка `/yasno-growth-strategy/` не конфликтует с apex `location /` — nginx
+матчит более точный префикс первым.
 
 ## 1. Сборка (из bash; base — абсолютный, для вложенной подпапки)
 
@@ -22,7 +25,7 @@ MSYS_NO_PATHCONV=1 npx vite build --base=/yasno-growth-strategy/
 ```bash
 # cd + относительный путь — иначе scp примет "C:" за хост.
 cd C:\Users\Alex\yasno-growth-strategy\_deploy
-scp -r yasno-growth-strategy root@kewvvegxjv:/var/www/html/
+scp -r yasno-growth-strategy root@inshinlab.com:/var/www/html/
 ```
 
 ## 3. nginx — SPA-fallback (.htaccess nginx игнорирует)
