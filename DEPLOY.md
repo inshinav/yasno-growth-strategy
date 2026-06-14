@@ -20,8 +20,9 @@ MSYS_NO_PATHCONV=1 npx vite build --base=/yasno-growth-strategy/
 ## 2. Заливка на сервер (scp)
 
 ```bash
-# папка yasno-growth-strategy кладётся целиком в /var/www/html/
-scp -r C:/Users/Alex/yasno-growth-strategy/_deploy/yasno-growth-strategy root@kewvvegxjv:/var/www/html/
+# cd + относительный путь — иначе scp примет "C:" за хост.
+cd C:\Users\Alex\yasno-growth-strategy\_deploy
+scp -r yasno-growth-strategy root@kewvvegxjv:/var/www/html/
 ```
 
 ## 3. nginx — SPA-fallback (.htaccess nginx игнорирует)
